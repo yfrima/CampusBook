@@ -38,6 +38,12 @@ public class ViewBookingServlet extends HttpServlet{
 
         Connection con = DBConnection.getConnection();
 
+        PreparedStatement ps = con.prepareStatement(sql);
+        ps.setString(1, StuId);
+        
+
+        
+
       }catch(SQLException e){
 
       }
