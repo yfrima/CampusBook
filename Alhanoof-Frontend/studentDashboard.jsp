@@ -42,7 +42,7 @@
                     <div class="card-body p-4">
                         <h2 class="h5">My Bookings</h2>
                         <p>Check the status of your booking requests.</p>
-                        <a class="btn btn-outline-primary" href="myBookings.jsp">
+                        <a class="btn btn-outline-primary" href="${pageContext.request.contextPath}/ViewBookingServlet">
                             View my bookings
                         </a>
                     </div>
