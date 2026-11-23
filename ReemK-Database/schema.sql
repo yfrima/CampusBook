@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS campusbook;
 
 USE campusbook;
 
--- Users table
+
 CREATE TABLE Users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE Users (
     role VARCHAR(20) DEFAULT 'Student'
 );
 
--- Facilities table
+
 CREATE TABLE Facilities (
     facility_id INT AUTO_INCREMENT PRIMARY KEY,
     facility_name VARCHAR(100) NOT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE Facilities (
     availability_status VARCHAR(20) DEFAULT 'Available'
 );
 
--- Bookings table
+
 CREATE TABLE Bookings (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
