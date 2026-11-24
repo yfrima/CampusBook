@@ -1,0 +1,30 @@
+// Inside AdminBookingServlet doPost() when action is "approve"
+Connection conn = null;
+try {
+    conn = DBUtil.getConnection();
+    conn.setAutoCommit(false); // Start transaction
+
+    // 1. Fetch booking details (facilityId, bookingDate, startTime, endTime)
+    Booking target = bookingDAO.getBookingById(bookingId, conn);
+
+    // 2. Check for conflicts
+    if (bookingDAO.hasOverlappingApprovedBooking(
+            target.getFacilityId(), target.getBookingDate(), 
+            target.getStartTime(), target.getEndTime(), conn)) {
+        conn.rollback();
+        request.setAttribute("error", "Conflict detected: Room is already approved for this time slot.");
+    } else {
+        // 3. Approve booking
+        bookingDAO.updateStatus(bookingId, "Approved", conn);
+        conn.commit();
+        request.setAttribute("success", "Booking approved successfully.");
+    }
+} catch (SQLException e) {
+    if (conn != null) conn.rollback();
+    throw new ServletException(e);
+} finally {
+    if (conn != null) {
+        conn.setAutoCommit(true);
+        conn.close();
+    }
+}
