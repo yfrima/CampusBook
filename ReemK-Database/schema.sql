@@ -31,7 +31,8 @@ CREATE TABLE Bookings (
     major VARCHAR(100) NOT NULL,
     room_number VARCHAR(30) NOT NULL,
     booking_date DATE NOT NULL,
-    session VARCHAR(50) NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
     status VARCHAR(20) DEFAULT 'Pending',
 
     FOREIGN KEY (user_id) REFERENCES Users(user_id),
